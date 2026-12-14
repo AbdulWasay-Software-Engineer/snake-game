@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#070b14" />
+<title>NEON SNAKE · C++ Engine</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M6 26c0-6 5-8 11-8h6c4 0 6-2 6-5s-2-5-6-5h-5"
+                fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="30" cy="30" r="4.5" fill="url(#lg)"/>
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="40" y2="40">
+              <stop offset="0%" stop-color="#4ade80"/>
+              <stop offset="100%" stop-color="#22d3ee"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="brand-txt">
+        <h1>NEON<span>SNAKE</span></h1>
+        <p>C++ game </p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="btnSound" class="icon-btn" title="Sound on/off" aria-label="Sound">
+        <span id="soundIcon">🔊</span>
+      </button>
+      <button id="btnPause" class="icon-btn" title="Pause / Resume (Space)" aria-label="Pause">
+        <span id="pauseIcon">⏸</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ---------- board ---------- -->
+    <section class="board-card">
+      <div class="board" id="board">
+        <canvas id="cv"></canvas>
+
+        <div class="overlay" id="overlay">
+          <div class="ov-inner">
+            <div class="ov-badge" id="ovBadge">READY</div>
+            <h2 id="ovTitle">Neon Snake</h2>
+            <p id="ovText">Arrow keys / WASD se khelo. Khana khao, lamba bano, khud ko na kaato.</p>
+
+            <div class="ov-stats" id="ovStats" hidden>
+              <div><span>SCORE</span><strong id="ovScore">0</strong></div>
+              <div><span>BEST</span><strong id="ovBest">0</strong></div>
+              <div><span>LENGTH</span><strong id="ovLen">3</strong></div>
+            </div>
+
+            <button class="btn-primary" id="btnPlay">
+              <span id="btnPlayLabel">Start Game</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M8 5l11 7-11 7z" fill="currentColor"/>
+              </svg>
+            </button>
+            <p class="ov-hint">Space = pause &nbsp;·&nbsp; R = restart</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mobile-pad" id="pad">
+        <button class="pad-btn up"    data-dir="0" aria-label="Up">▲</button>
+        <button class="pad-btn left"  data-dir="3" aria-label="Left">◀</button>
+        <button class="pad-btn down"  data-dir="2" aria-label="Down">▼</button>
+        <button class="pad-btn right" data-dir="1" aria-label="Right">▶</button>
+      </div>
+    </section>
+
+    <!-- ---------- side panel ---------- -->
+    <aside class="panel">
+
+      <div class="stat-grid">
+        <div class="stat big">
+          <span class="label">SCORE</span>
+          <strong id="statScore">0</strong>
+        </div>
+        <div class="stat">
+          <span class="label">BEST</span>
+          <strong id="statBest">0</strong>
+        </div>
+        <div class="stat">
+          <span class="label">LENGTH</span>
+          <strong id="statLen">3</strong>
+        </div>
+        <div class="stat wide">
+          <span class="label">SPEED</span>
+          <strong id="statSpeed">1.0<em>x</em></strong>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-head"><span>DIFFICULTY</span></div>
+        <div class="pills" id="diffPills">
+          <button class="pill" data-speed="165">Chill</button>
+          <button class="pill active" data-speed="130">Normal</button>
+          <button class="pill" data-speed="100">Hard</button>
+          <button class="pill" data-speed="72">Insane</button>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-head"><span>OPTIONS</span></div>
+        <label class="switch-row">
+          <div>
+            <b>Wrap walls</b>
+            <small>Kinare se niklo to doosri taraf se aao</small>
+          </div>
+          <input type="checkbox" id="chkWrap" />
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="block">
+        <div class="block-head"><span>CONTROLS</span></div>
+        <ul class="keys">
+          <li><span class="kbd">↑ ↓ ← →</span><span class="kbd">W A S D</span></li>
+          <li><span class="kbd">SPACE</span><em>Pause</em></li>
+          <li><span class="kbd">R</span><em>Restart</em></li>
+          <li><span class="kbd">Swipe</span><em>Mobile</em></li>
+        </ul>
+      </div>
+
+      <div class="engine-tag">
+        <span class="dot" id="connDot"></span>
+        <span id="connText">C++ engine connected</span>
+      </div>
+
+    </aside>
+  </main>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
